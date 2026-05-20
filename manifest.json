@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Runway 批量队列生成",
+  "description": "Runway 批量队列生成：识别节点、队列运行、自动下载输出。",
+  "version": "0.1.0",
+  "permissions": [
+    "storage",
+    "downloads",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://app.runwayml.com/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://app.runwayml.com/*"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
